@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "basting-stitch"
+version = "0.1.0"
+description = "CLI tool that creates Brother PES basting-stitch rectangles."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "pyembroidery==1.5.1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+basting-stitch = "basting_stitch.cli:main"
+inspect-pes = "basting_stitch.inspect:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

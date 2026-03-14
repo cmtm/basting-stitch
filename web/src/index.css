@@ -1,0 +1,73 @@
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/space-grotesk/400.css";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/700.css";
+
+:root {
+  font-family: "Space Grotesk", sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #122b38;
+  background:
+    radial-gradient(circle at top, rgba(255, 240, 214, 0.9), transparent 38%),
+    linear-gradient(180deg, #fff9ee 0%, #f4eddf 100%);
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --color-panel: rgba(255, 250, 242, 0.78);
+  --color-border: rgba(18, 43, 56, 0.11);
+  --color-ink: #122b38;
+  --color-ink-soft: rgba(18, 43, 56, 0.72);
+  --color-accent: #d07843;
+  --color-accent-deep: #b0522f;
+  --shadow-panel: 0 24px 60px rgba(123, 95, 48, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(18, 43, 56, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(18, 43, 56, 0.035) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(circle at center, black 25%, transparent 82%);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+code,
+.status-meta,
+.metric-card p {
+  font-family: "IBM Plex Mono", monospace;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+#root {
+  isolation: isolate;
+}
