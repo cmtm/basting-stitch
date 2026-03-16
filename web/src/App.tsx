@@ -6,6 +6,7 @@ import type { GeneratePayload, GeneratedPattern, OutputFormat, Unit, WorkerRespo
 import "./App.css";
 
 const outputFormatStorageKey = "basting-stitch.output-format";
+const formValuesStorageKey = "basting-stitch.form-values";
 
 const unitOptions: Array<{ label: string; value: Unit }> = [
   { label: "Millimeters", value: "mm" },
@@ -21,15 +22,16 @@ const millimetersPerUnit: Record<Unit, number> = {
 
 const tenthsOfMillimeterPerMillimeter = 10;
 const initialForm = {
-  width: "75",
-  height: "50",
+  width: "3",
+  height: "2",
   stitchLength: "5",
-  unit: "mm" as Unit,
+  unit: "in" as Unit,
   stitchUnit: "mm" as Unit,
   outputFormat: "pes",
 };
 
 type FormState = typeof initialForm;
+type PersistedFormValues = Pick<FormState, "width" | "height" | "stitchLength" | "unit" | "stitchUnit">;
 
 type PreviewPattern = {
   filename: string;
@@ -148,6 +150,10 @@ function isKnownOutputFormat(outputFormat: string) {
   return fallbackOutputFormats.some((format) => format.extension === outputFormat);
 }
 
+function isUnit(value: unknown): value is Unit {
+  return unitOptions.some((option) => option.value === value);
+}
+
 function getInitialOutputFormat() {
   if (typeof window === "undefined") {
     return initialForm.outputFormat;
@@ -158,6 +164,35 @@ function getInitialOutputFormat() {
     return storedOutputFormat;
   }
   return initialForm.outputFormat;
+}
+
+function getInitialFormValues(): PersistedFormValues {
+  if (typeof window === "undefined") {
+    const { width, height, stitchLength, unit, stitchUnit } = initialForm;
+    return { width, height, stitchLength, unit, stitchUnit };
+  }
+
+  const storedValues = window.localStorage.getItem(formValuesStorageKey);
+  if (!storedValues) {
+    const { width, height, stitchLength, unit, stitchUnit } = initialForm;
+    return { width, height, stitchLength, unit, stitchUnit };
+  }
+
+  try {
+    const parsedValues = JSON.parse(storedValues) as Partial<PersistedFormValues>;
+    return {
+      width: typeof parsedValues.width === "string" ? parsedValues.width : initialForm.width,
+      height: typeof parsedValues.height === "string" ? parsedValues.height : initialForm.height,
+      stitchLength: typeof parsedValues.stitchLength === "string"
+        ? parsedValues.stitchLength
+        : initialForm.stitchLength,
+      unit: isUnit(parsedValues.unit) ? parsedValues.unit : initialForm.unit,
+      stitchUnit: isUnit(parsedValues.stitchUnit) ? parsedValues.stitchUnit : initialForm.stitchUnit,
+    };
+  } catch {
+    const { width, height, stitchLength, unit, stitchUnit } = initialForm;
+    return { width, height, stitchLength, unit, stitchUnit };
+  }
 }
 
 function toGeneratePayload(form: FormState): GeneratePayload {
@@ -213,6 +248,7 @@ function App() {
   } | null>(null);
   const [form, setForm] = useState<FormState>(() => ({
     ...initialForm,
+    ...getInitialFormValues(),
     outputFormat: getInitialOutputFormat(),
   }));
   const [availableFormats, setAvailableFormats] = useState<OutputFormat[]>(fallbackOutputFormats);
@@ -316,6 +352,17 @@ function App() {
   useEffect(() => {
     window.localStorage.setItem(outputFormatStorageKey, form.outputFormat);
   }, [form.outputFormat]);
+
+  useEffect(() => {
+    const persistedValues: PersistedFormValues = {
+      width: form.width,
+      height: form.height,
+      stitchLength: form.stitchLength,
+      unit: form.unit,
+      stitchUnit: form.stitchUnit,
+    };
+    window.localStorage.setItem(formValuesStorageKey, JSON.stringify(persistedValues));
+  }, [form.height, form.stitchLength, form.stitchUnit, form.unit, form.width]);
 
   useEffect(() => {
     const scheduleWarmup = () => {
