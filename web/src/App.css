@@ -35,6 +35,25 @@
   color: var(--color-ink-soft);
 }
 
+.hero-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.25rem;
+}
+
+.hero-highlights span {
+  padding: 0.7rem 0.95rem;
+  border: 1px solid rgba(18, 43, 56, 0.1);
+  border-radius: 999px;
+  background: rgba(255, 250, 242, 0.78);
+  box-shadow: 0 12px 24px rgba(123, 95, 48, 0.08);
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--color-ink);
+}
+
 .controls-panel,
 .preview-panel {
   position: relative;

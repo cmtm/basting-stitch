@@ -466,12 +466,18 @@ function App() {
     <main className="page-shell">
       <section className="hero">
         <div className="hero-copy">
-          <p className="eyebrow">Basting Stitch Studio</p>
-          <h1>Create clean basting stitch rectangles in seconds.</h1>
+          <p className="eyebrow">Embroidery Machine Basting Stitch Generator</p>
+          <h1>Make embroidery machine basting stitch files in seconds.</h1>
           <p className="lede">
-            Set the rectangle size, tune the stitch spacing, preview the path, and export the
-            result in whichever format your machine or workflow needs.
+            Create temporary basting and hold-down rectangles for your embroidery machine.
+            Set the size, tune the stitch spacing, preview the stitch path, and export the result
+            in machine-ready embroidery formats.
           </p>
+          <div className="hero-highlights" aria-label="Embroidery machine basting stitch features">
+            <span>Made for embroidery machines</span>
+            <span>Exports PES, DST, JEF, VP3, and more</span>
+            <span>Creates temporary basting and hold-down boxes</span>
+          </div>
         </div>
       </section>
 
@@ -480,7 +486,7 @@ function App() {
           <div className="panel-heading">
             <div>
               <p className="panel-kicker">Controls</p>
-              <h2>Dial in the basting box</h2>
+              <h2>Set your machine basting box</h2>
             </div>
           </div>
 
@@ -562,8 +568,8 @@ function App() {
 
           <div className="panel-note">
             <p>
-              Suggested starting point: long bastes around <strong>5 mm</strong> for hold-down work,
-              shorter if you want a tighter temporary seam.
+              Suggested starting point: long bastes around <strong>5 mm</strong> for embroidery
+              machine hold-down stitching, or shorten them for a tighter temporary seam.
             </p>
           </div>
         </form>
@@ -572,7 +578,7 @@ function App() {
           <div className="preview-header">
             <div>
               <p className="panel-kicker">Preview</p>
-              <h2>Stitch path preview</h2>
+              <h2>Embroidery stitch path preview</h2>
             </div>
 
             <div className="download-actions" ref={downloadMenuRef}>
@@ -652,7 +658,7 @@ function App() {
               </svg>
             ) : (
               <div className="empty-state">
-                <p>Enter a valid size and stitch length to see the stitch path.</p>
+                <p>Enter a valid size and stitch length to preview the embroidery basting path.</p>
               </div>
             )}
           </div>
